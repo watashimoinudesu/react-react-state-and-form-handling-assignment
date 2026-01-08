@@ -1,6 +1,57 @@
+import { useState } from "react";
+
 function ProductForm() {
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState({});
+
+  function validateEmail() {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function validateForm() {
+    let newError = {};
+
+    if (!name.trim()) newError.name = "Name is required.";
+    if (!image.trim()) newError.image = "Image URL is required.";
+
+    if (price === "") {
+      newError.price = "Price is required.";
+    } else if (Number(price) < 0) {
+      newError.price = "Price cannot be less than 0.";
+    }
+
+    if (!description.trim()) newError.description = "Description is required.";
+
+    if (!email.trim()) {
+      newError.email = "Email is required";
+    } else if (!validateEmail(email)) {
+      newError.email = "Invalid email format.";
+    }
+
+    setError(newError);
+    return Object.keys(newError).length === 0;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (validateForm()) {
+      const data = {
+        name,
+        image,
+        price,
+        description,
+        email,
+      };
+      alert(JSON.stringify(data));
+    }
+  }
+
   return (
-    <form className="post-form">
+    <form className="post-form" onSubmit={handleSubmit}>
       <h1>Create Product Form</h1>
       <div className="input-container">
         <label>
@@ -10,9 +61,10 @@ function ProductForm() {
             name="name"
             type="text"
             placeholder="Enter name here"
-            onChange={() => {}}
+            onChange={(e) => setName(e.target.value)}
           />
         </label>
+        {error.name && <p className="error-message">{error.name}</p>}
       </div>
       <div className="input-container">
         <label>
@@ -22,9 +74,10 @@ function ProductForm() {
             name="image"
             type="text"
             placeholder="Enter image url here"
-            onChange={() => {}}
+            onChange={(e) => setImage(e.target.value)}
           />
         </label>
+        {error.image && <p className="error-message">{error.image}</p>}
       </div>
       <div className="input-container">
         <label>
@@ -34,9 +87,10 @@ function ProductForm() {
             name="price"
             type="number"
             placeholder="Enter price here"
-            onChange={() => {}}
+            onChange={(e) => setPrice(e.target.value)}
           />
         </label>
+        {error.price && <p className="error-message">{error.price}</p>}
       </div>
       <div className="input-container">
         <label>
@@ -46,11 +100,12 @@ function ProductForm() {
             name="description"
             type="text"
             placeholder="Enter description here"
-            onChange={() => {}}
+            onChange={(e) => setDescription(e.target.value)}
             rows={4}
             cols={30}
           />
         </label>
+        {error.description && <p className="error-message">{error.description}</p>}
       </div>
       <div className="input-container">
         <label>
@@ -60,9 +115,10 @@ function ProductForm() {
             name="email"
             type="email"
             placeholder="Enter your email here"
-            onChange={() => {}}
+            onChange={(e) => setEmail(e.target.value)}
           />
         </label>
+        {error.email && <p className="error-message">{error.email}</p>}
       </div>
       <div className="form-actions">
         <button type="submit">Create</button>

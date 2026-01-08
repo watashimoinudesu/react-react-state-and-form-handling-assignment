@@ -85,6 +85,19 @@ body {
   cursor: pointer;
 }
 
+.error-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 30px;
+  padding: 20px;
+  margin: 10px;
+  width: fit-content;
+  background-color: #fa2626;
+  font-family: 'Courier New', Courier, monospace;
+  color: white;
+}
+
 /* form styles */
 input {
   border-radius: 30px;
